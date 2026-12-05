@@ -1,0 +1,1128 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gündem — Cumartesi, 5 Aralık 2026 · kaynağa göre</title>
+<meta name="description" content="Her sabah developer tools, indie oyun, yeni uygulama ve tasarım dünyasından yeni çıkanlar — Türkçe özetlerle.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://kierkegaard-source.github.io/gundem/">
+<style>/* Gündem — gazete hissi, tarama için tasarlandı.
+   Harici istek yok (font, ikon, script). Tek dosya, sayfaya gömülü. */
+
+:root {
+  --bg:        #f4f5f3;
+  --surface:   #ffffff;
+  --surface-2: #eceeeb;
+  --ink:       #0f1417;
+  --ink-soft:  #414b52;
+  --ink-faint: #79858d;
+  --rule:      #cfd5d6;
+  --rule-soft: #e3e7e6;
+  --accent:    #0a6b5c;
+  --accent-2:  #a8420f;
+  --shadow:    0 1px 2px rgba(15,20,23,.05), 0 8px 20px -12px rgba(15,20,23,.22);
+  --radar-bg:   #eef7f4;
+  --radar-rule: #b9d9d1;
+  --radar-ink:  #0a6b5c;
+  --radar-soft: #48645e;
+
+  --warn-bg:   #fdf5e6;
+  --warn-ink:  #7a4c14;
+  --warn-rule: #e0c795;
+
+  /* Kaynak renkleri — marka logosu değil, marka rengiyle monogram rozet.
+     Logoları kopyalamak yerine bu tercih edildi: harici istek yok, ticari
+     marka sorunu yok, koyu/açık temada okunur, toplam maliyeti ~0 bayt. */
+  --s-hackernews: #e8590c;
+  --s-producthunt:#d64426;
+  --s-github:     #3d4450;
+  --s-itchio:     #e04b4b;
+  --s-steam:      #2a6f97;
+  --s-bluesky:    #1573d8;
+  --s-twitter:    #2b2b2b;
+  --s-rss:        #c9761b;
+
+  /* Rol değişimi: başlıklar sıkı puntolu sans (modern editoryal),
+     okunan gövde metni serif. Öncekinin tersi — daha keskin bir kontrast. */
+  --display: system-ui, -apple-system, "Segoe UI Variable Display", "Segoe UI",
+             "Helvetica Neue", Inter, Roboto, Arial, sans-serif;
+  --read: "Iowan Old Style", Charter, "Bitstream Charter", "Sitka Text",
+          Cambria, "Palatino Linotype", Palatino, Georgia, serif;
+  --ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+        Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:        #0d1114;
+    --surface:   #141a1e;
+    --surface-2: #1b2328;
+    --ink:       #e8edef;
+    --ink-soft:  #a7b3ba;
+    --ink-faint: #71808a;
+    --rule:      #26313a;
+    --rule-soft: #1d262c;
+    --accent:    #3fbfa8;
+    --accent-2:  #e08a55;
+    --shadow:    0 1px 2px rgba(0,0,0,.5), 0 10px 24px -14px rgba(0,0,0,.85);
+    --radar-bg:   #10231f;
+    --radar-rule: #235047;
+    --radar-ink:  #48d3b8;
+    --radar-soft: #94b3ac;
+
+    --warn-bg:   #2b2114;
+    --warn-ink:  #e3ba7d;
+    --warn-rule: #574119;
+
+    --s-hackernews: #ff8b3d;
+    --s-producthunt:#f2765a;
+    --s-github:     #9aa4b2;
+    --s-itchio:     #ff7b7b;
+    --s-steam:      #5fa8d3;
+    --s-bluesky:    #4da3ff;
+    --s-twitter:    #c8c4bd;
+    --s-rss:        #e0a45c;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  padding: 0 1.15rem 4rem;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 16.5px;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; }
+.narrow { max-width: 760px; margin: 0 auto; }
+
+/* ================= başlık ================= */
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 2rem 0 0.9rem;
+  border-bottom: 3px double var(--rule);
+}
+
+.brand { display: flex; align-items: baseline; gap: 0.7rem; flex-wrap: wrap; }
+
+.brand h1 {
+  font-family: var(--display);
+  font-size: clamp(1.85rem, 5.5vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  margin: 0;
+  line-height: 1;
+}
+.brand h1 a { color: inherit; text-decoration: none; }
+
+.brand .tagline {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.stats {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  font-size: 0.83rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.stats .day { font-weight: 650; color: var(--ink); }
+.stats .sep { color: var(--rule); }
+.stats .stamp {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+  cursor: help;
+}
+
+/* ================= görünüm seçici ================= */
+
+.viewnav {
+  display: inline-flex;
+  gap: 1px;
+  margin: 0.95rem 0 0;
+  padding: 2px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+}
+
+.viewnav a {
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.79rem;
+  font-weight: 550;
+  color: var(--ink-soft);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.viewnav a:hover { color: var(--accent); }
+.viewnav a.on {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
+}
+
+/* ================= kategori gezinme ================= */
+
+.catnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.75rem 0 0;
+  margin-bottom: 1.6rem;
+}
+
+.catnav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.catnav a:hover { border-color: var(--accent); color: var(--accent); }
+.catnav a b { font-weight: 650; color: var(--ink); }
+.catnav a i {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--ink-faint);
+}
+
+/* ================= radar (kısa vadeli potansiyel) ================= */
+
+.radar {
+  background: var(--radar-bg);
+  border: 1px solid var(--radar-rule);
+  border-left: 4px solid var(--radar-ink);
+  border-radius: 5px;
+  padding: 0.95rem 1.1rem 1rem;
+  margin: 0 0 1.8rem;
+}
+
+.radar-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.radar-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--radar-ink);
+  color: var(--radar-bg);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.radar-head h2 {
+  font-family: var(--display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--radar-ink);
+  margin: 0;
+}
+
+.radar-sub { font-size: 0.78rem; color: var(--radar-soft); }
+
+.radar-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+@media (min-width: 860px) { .radar-list { grid-template-columns: 1fr 1fr; gap: 0.55rem 1.4rem; } }
+
+.radar-list li { display: flex; gap: 0.6rem; align-items: flex-start; }
+
+.radar-score {
+  flex: none;
+  min-width: 2.1rem;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--radar-ink);
+  border: 1px solid var(--radar-rule);
+  border-radius: 3px;
+  padding: 0.1rem 0.15rem;
+  line-height: 1.25;
+}
+.radar-score i { font-style: normal; font-size: 0.6rem; opacity: 0.65; }
+
+.radar-body { min-width: 0; }
+.radar-body a {
+  font-family: var(--display);
+  font-size: 0.97rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.28;
+  color: var(--ink);
+  text-decoration: none;
+}
+.radar-body a:hover { color: var(--radar-ink); text-decoration: underline; }
+.radar-body p { margin: 0.15rem 0 0.3rem; font-family: var(--read);
+  font-size: 0.87rem; line-height: 1.45; color: var(--radar-soft); }
+.radar-meta { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+.opp {
+  display: inline-block;
+  margin-left: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--radar-ink);
+  border: 1px solid var(--radar-rule);
+  border-radius: 2px;
+  padding: 0.05rem 0.3rem;
+  vertical-align: 0.12em;
+  white-space: nowrap;
+}
+
+.radar-foot {
+  margin: 0.8rem 0 0;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--radar-rule);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--radar-soft);
+}
+
+/* Önemsiz aksaklıklar sayfanın ALTINDA, tek satır, sessiz. Üstteki bant
+   yalnızca ciddi durumlar için: özetleme hiç yapılamadı ya da bir kaynağın
+   tamamı düştü. */
+.minor-notice {
+  margin: 2rem 0 0;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--ink-faint);
+  font-family: var(--mono);
+}
+
+.radar-empty {
+  margin: 0 0 1.6rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px dashed var(--rule);
+  border-radius: 4px;
+  font-size: 0.82rem;
+  color: var(--ink-faint);
+}
+
+/* ================= uyarı ================= */
+
+.notice {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-rule);
+  border-left-width: 4px;
+  border-radius: 3px;
+  color: var(--warn-ink);
+  padding: 0.75rem 1rem;
+  margin: 0 0 1.8rem;
+  font-size: 0.85rem;
+}
+.notice b { display: block; margin-bottom: 0.2rem; }
+.notice ul { margin: 0.35rem 0 0; padding-left: 1.05rem; }
+
+/* ================= bölüm ================= */
+
+.section { margin: 0 0 2.8rem; scroll-margin-top: 1rem; }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 1.1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1.5px solid var(--accent);
+}
+
+.section-head h2 .src { vertical-align: -0.15em; margin-right: 0.15rem; }
+.section-head h2 .mark { width: 1.15rem; height: 1.15rem; font-size: 0.6rem; }
+.catnav .src { margin-right: -0.1rem; }
+.catnav .mark { width: 0.95rem; height: 0.95rem; font-size: 0.52rem; }
+
+.section-head h2 {
+  font-family: var(--display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0;
+}
+
+.section-head .count {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+/* ================= kart ızgarası ================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+@media (min-width: 860px) {
+  .grid { grid-template-columns: 1fr 1fr; gap: 1rem 1.4rem; }
+  .card.lead { grid-column: 1 / -1; }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--rule-soft);
+  border-radius: 5px;
+  padding: 0.9rem 1rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.card:hover { box-shadow: var(--shadow); border-color: var(--rule); }
+
+.card h3 {
+  font-family: var(--display);
+  font-size: 1.06rem;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: -0.017em;
+  margin: 0;
+}
+.card h3 a { color: var(--ink); text-decoration: none; }
+.card h3 a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+
+.card.lead {
+  background: var(--surface-2);
+  border-color: var(--rule);
+  padding: 1.15rem 1.25rem 1.05rem;
+}
+.card.lead h3 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.028em; }
+.card.lead .body { font-size: 1rem; }
+
+.why {
+  font-family: var(--read);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--accent);
+  margin: 0;
+}
+
+.body {
+  font-family: var(--read);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 0;
+}
+/* Özet üretilememişse kaynağın kendi (çoğunlukla İngilizce) açıklaması
+   gösterilir. Ayrı bir etiket konmuyor — sayfa üstündeki uyarı bandı zaten
+   söylüyor; kart başına tekrarlamak gürültü yapıyordu. Ayrım tipografik:
+   daha soluk ve italik. */
+/* Makine çevirisi ya da kaynağın kendi açıklaması — editoryal özet değil.
+   Ayrım tipografik: soluk renk ve sol çizgi. */
+.body.raw {
+  color: var(--ink-soft);
+  border-left: 2px solid var(--rule);
+  padding-left: 0.65rem;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding-top: 0.15rem;
+  font-size: 0.74rem;
+  color: var(--ink-faint);
+}
+.card-meta time { font-variant-numeric: tabular-nums; }
+.card-meta .dot { color: var(--rule); }
+
+/* ---- kaynak rozeti ---- */
+
+.src {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.src .mark {
+  display: inline-grid;
+  place-items: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 3px;
+  background: var(--c, var(--ink-faint));
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+@media (prefers-color-scheme: dark) { .src .mark { color: #14120f; } }
+
+.src-hackernews  { --c: var(--s-hackernews); }
+.src-producthunt { --c: var(--s-producthunt); }
+.src-github_trending { --c: var(--s-github); }
+.src-itchio      { --c: var(--s-itchio); }
+.src-steam       { --c: var(--s-steam); }
+.src-bluesky     { --c: var(--s-bluesky); }
+.src-twitter     { --c: var(--s-twitter); }
+.src-rss         { --c: var(--s-rss); }
+
+.opp-mini {
+  font-family: var(--mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.04em;
+  color: var(--radar-ink);
+  border: 1px solid var(--radar-rule);
+  background: var(--radar-bg);
+  border-radius: 2px;
+  padding: 0 0.28rem;
+  white-space: nowrap;
+}
+
+.multi-flag {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  border: 1px solid var(--accent-2);
+  border-radius: 2px;
+  padding: 0 0.25rem;
+}
+
+/* ================= gezinme, arşiv, alt bilgi ================= */
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1.1rem;
+  border-top: 3px double var(--rule);
+  font-size: 0.88rem;
+}
+.pager a { color: var(--accent); text-decoration: none; }
+.pager a:hover { text-decoration: underline; }
+.pager span { color: var(--ink-faint); }
+
+.archive-list { list-style: none; padding: 0; margin: 1.2rem 0 0; }
+.archive-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.archive-list a {
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.archive-list a:hover { color: var(--accent); }
+.archive-list .count {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+}
+
+footer {
+  margin-top: 2.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+  text-align: center;
+  line-height: 1.8;
+}
+footer a { color: var(--ink-faint); }
+
+.empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--ink-faint);
+  font-family: var(--read);
+  font-size: 1.1rem;
+}
+
+@media (max-width: 520px) {
+  body { font-size: 16px; padding: 0 0.85rem 3rem; }
+  .masthead { padding-top: 1.4rem; }
+  .card { padding: 0.8rem 0.85rem; }
+  .card.lead { padding: 0.95rem 0.9rem; }
+  .card.lead h3 { font-size: 1.25rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="brand">
+    <h1><a href="./">Gündem</a></h1>
+    <span class="tagline">Ürün &amp; Girişim Gazetesi</span>
+  </div>
+<div class="stats">
+  <span class="day">Cumartesi, 5 Aralık 2026</span>
+  <span class="sep">|</span>
+  <span>41 madde</span>
+  <span class="sep">|</span>
+  <span>6 kaynak</span>
+</div>
+</header>
+
+<nav class="viewnav">
+  <a href="./"
+     class="">Kategoriye göre</a>
+  <a href="2026-12-05-kaynak.html" class="on">Kaynağa göre</a>
+</nav>
+
+
+<nav class="catnav">
+  <a href="#producthunt">
+    <span class="src src-producthunt"><span class="mark">P</span></span>
+    <b>Product Hunt</b> <i>10</i>
+  </a>
+  <a href="#hackernews">
+    <span class="src src-hackernews"><span class="mark">Y</span></span>
+    <b>Hacker News</b> <i>6</i>
+  </a>
+  <a href="#github_trending">
+    <span class="src src-github_trending"><span class="mark">GH</span></span>
+    <b>GitHub</b> <i>3</i>
+  </a>
+  <a href="#bluesky">
+    <span class="src src-bluesky"><span class="mark">bs</span></span>
+    <b>Bluesky</b> <i>10</i>
+  </a>
+  <a href="#steam">
+    <span class="src src-steam"><span class="mark">S</span></span>
+    <b>Steam</b> <i>3</i>
+  </a>
+  <a href="#rss">
+    <span class="src src-rss"><span class="mark">R</span></span>
+    <b>RSS</b> <i>10</i>
+  </a>
+</nav>
+
+
+<section class="section" id="producthunt">
+  <div class="section-head">
+    <h2><span class="src src-producthunt"><span class="mark">P</span></span> Product Hunt</h2>
+    <span class="count">10 madde</span>
+  </div>
+  <div class="grid">
+    <article class="card lead">
+  <h3><a href="https://producthunt.com/r/JIGCKAOJH3ND3H" rel="noopener">CybeDefend Open Source</a></h3>
+  <p class="body raw">CybeDefend Açık Kaynak — Kodlama aracınızın çalıştırdığı açık kaynaklı Snyk alternatifi</p>
+  <div class="card-meta">
+    <span class="src src-producthunt"><span class="mark">P</span>Product Hunt</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T08:01:00+00:00">6 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://producthunt.com/r/2FQ2PFRMG7L7N6" rel="noopener">Mac için Quantum Guard</a></h3>
+  <p class="body raw">Mac&#39;inizdeki kuantum sonrası boşlukları bulun ve düzeltin</p>
+  <div class="card-meta">
+    <span class="src src-producthunt"><span class="mark">P</span>Product Hunt</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T08:01:00+00:00">6 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://producthunt.com/r/3YU7G3DUTT5FVB" rel="noopener">arewepostquantum.com</a></h3>
+  <p class="body raw">Web sitenizin kuantum sonrası TLS kullanıp kullanmadığını kontrol edin</p>
+  <div class="card-meta">
+    <span class="src src-producthunt"><span class="mark">P</span>Product Hunt</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T08:00:00+00:00">6 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://producthunt.com/r/3U2SMDLQOYGVIM" rel="noopener">Molmo 3</a></h3>
+  <p class="body raw">3D temele sahip açık 4B/8B görüş dili modelleri</p>
+  <div class="card-meta">
+    <span class="src src-producthunt"><span class="mark">P</span>Product Hunt</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T08:01:00+00:00">6 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://producthunt.com/r/3NRFN3CCQGF2YJ" rel="noopener">Wispr Flow Canto-2</a></h3>
+  <p class="body raw">Wispr Flow&#39;un yeni konuşma modeli, Canto-1&#39;den 10 kat daha büyük</p>
+  <div class="card-meta">
+    <span class="src src-producthunt"><span class="mark">P</span>Product Hunt</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T08:01:00+00:00">6 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://producthunt.com/r/UHQX5UYYTPB4RD" rel="noopener">Notion Notetaker</a></h3>
+  <p class="body raw">Siz, ekibiniz ve yapay zeka temsilcileriniz için toplantı hafızası</p>
+  <div class="card-meta">
+    <span class="src src-producthunt"><span class="mark">P</span>Product Hunt</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T08:01:00+00:00">6 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://producthunt.com/r/U3YGJSTBRX64WO" rel="noopener">Toat</a></h3>
+  <p class="body raw">Kendi telefonunu içeren yapay zeka asistanı, böylece kendi telefonunuzu bir kenara bırakabilirsiniz</p>
+  <div class="card-meta">
+    <span class="src src-producthunt"><span class="mark">P</span>Product Hunt</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T08:01:00+00:00">6 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://producthunt.com/r/4FTI5JOKEJKGAM" rel="noopener">Writer Mode</a></h3>
+  <p class="body raw">Yazar Modu — Yazma, araştırma ve yapay zeka için sakin, erişilebilir bir çalışma alanı</p>
+  <div class="card-meta">
+    <span class="src src-producthunt"><span class="mark">P</span>Product Hunt</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T08:00:00+00:00">6 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://producthunt.com/r/NK5V63BI3ZJF6F" rel="noopener">Marsell</a></h3>
+  <p class="body raw">Otomatik pilotta içerik, pazarlama ve satış</p>
+  <div class="card-meta">
+    <span class="src src-producthunt"><span class="mark">P</span>Product Hunt</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T08:01:00+00:00">6 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://producthunt.com/r/APFP4SG4XNV434" rel="noopener">Clipjack</a></h3>
+  <p class="body raw">GTA VI akışlarını insanların tekrar oynattığı kliplere dönüştürün</p>
+  <div class="card-meta">
+    <span class="src src-producthunt"><span class="mark">P</span>Product Hunt</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T08:01:00+00:00">6 saat önce</time>
+  </div>
+</article>
+
+  </div>
+</section>
+<section class="section" id="hackernews">
+  <div class="section-head">
+    <h2><span class="src src-hackernews"><span class="mark">Y</span></span> Hacker News</h2>
+    <span class="count">6 madde</span>
+  </div>
+  <div class="grid">
+    <article class="card">
+  <h3><a href="https://offlaneai.com/" rel="noopener">Yükleme olmadan WebGPU aracılığıyla tarayıcıda çalışan yapay zeka araçları</a></h3>
+  <div class="card-meta">
+    <span class="src src-hackernews"><span class="mark">Y</span>Hacker News</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-04T20:58:12+00:00">17 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://forcechains.jkool.dev/" rel="noopener">Plastik disk kuvveti zincir simülatörü</a></h3>
+  <div class="card-meta">
+    <span class="src src-hackernews"><span class="mark">Y</span>Hacker News</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-04T19:15:57+00:00">18 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://tapesplit.org" rel="noopener">Aile arşivine dönüşen küçük VHS dijitalleştirme projem</a></h3>
+  <div class="card-meta">
+    <span class="src src-hackernews"><span class="mark">Y</span>Hacker News</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-04T17:01:04+00:00">21 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://superdurable.io/" rel="noopener">Dex by SuperDurable – Hafif, Dayanıklı Uygulama Sıfır Bağımlılık</a></h3>
+  <div class="card-meta">
+    <span class="src src-hackernews"><span class="mark">Y</span>Hacker News</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-04T21:39:40+00:00">16 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://news.ycombinator.com/item?id=50762807" rel="noopener">Kalibrasyon gerektirmeden çalışan örtülü, sessiz konuşma kulaklıkları</a></h3>
+  <div class="card-meta">
+    <span class="src src-hackernews"><span class="mark">Y</span>Hacker News</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-04T16:15:37+00:00">21 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://github.com/xgp/TwerkOS" rel="noopener">TwerkOS – Bir WorkOS Klonu. Keycloak üzerine inşa edildi</a></h3>
+  <div class="card-meta">
+    <span class="src src-hackernews"><span class="mark">Y</span>Hacker News</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-04T14:35:50+00:00">23 saat önce</time>
+  </div>
+</article>
+
+  </div>
+</section>
+<section class="section" id="github_trending">
+  <div class="section-head">
+    <h2><span class="src src-github_trending"><span class="mark">GH</span></span> GitHub</h2>
+    <span class="count">3 madde</span>
+  </div>
+  <div class="grid">
+    <article class="card">
+  <h3><a href="https://github.com/Niko1221/Strata" rel="noopener">Niko1221/Strata</a></h3>
+  <p class="body raw">Her türlü tüketici donanımı üzerinde büyük yapay zeka modelleri: Windows / Linux / Mac için tek tıklamayla kurulum. Strata çıkarım motoru tüm Intel, AMD, Nvidia ve Apple donanımlarını…</p>
+  <div class="card-meta">
+    <span class="src src-github_trending"><span class="mark">GH</span>GitHub</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T14:08:17.025754+00:00">az önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://github.com/bitcoin/bitcoin" rel="noopener">bitcoin/bitcoin</a></h3>
+  <p class="body raw">Kaynak: Bitcoin aylık %20 düşüşle 50 bin doların altına düşerken Trump Media, Blockchain.com&#39;un marj tamamlama çağrısını karşılamak için 25 milyon dolar aktardı (Anirban Sen/Reuters)…</p>
+  <div class="card-meta">
+    <span class="src src-github_trending"><span class="mark">GH</span>GitHub</span>
+    <span class="src src-rss"><span class="mark">R</span>RSS</span>
+<span class="multi-flag">2 kaynak</span>    <span class="dot">·</span>
+    <time datetime="2026-12-05T14:08:17.025754+00:00">az önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://github.com/unslothai/unsloth" rel="noopener">unslothai/unsloth</a></h3>
+  <p class="body raw">LLM&#39;leri ve yayılma modellerini çalıştırmak ve eğitmek için yerel kullanıcı arayüzü. GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX ve daha fazlasını destekler.</p>
+  <div class="card-meta">
+    <span class="src src-github_trending"><span class="mark">GH</span>GitHub</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T14:08:17.025754+00:00">az önce</time>
+  </div>
+</article>
+
+  </div>
+</section>
+<section class="section" id="bluesky">
+  <div class="section-head">
+    <h2><span class="src src-bluesky"><span class="mark">bs</span></span> Bluesky</h2>
+    <span class="count">10 madde</span>
+  </div>
+  <div class="grid">
+    <article class="card">
+  <h3><a href="https://youtube.com/watch?v=NbAp4H3FQms" rel="noopener">Bugünkü video demosu, WebAssembly ve Pyodide kullanarak tam Python sunucu tarafı Datasette web uygulamasını tamamen tarayıcıda çalıştıran Datasette Lite&#39;ı kapsıyor</a></h3>
+  <p class="body raw">Bugünün video demosu, Python sunucu tarafı Datasette web uygulamasının tamamını WebAssembly ve Pyodide kullanarak tamamen tarayıcıda çalıştıran Datasette Lite&#39;ı kapsıyor. Hatta eklentileri…</p>
+  <div class="card-meta">
+    <span class="src src-bluesky"><span class="mark">bs</span>Bluesky</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T02:24:41.617000+00:00">11 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://bsky.app/profile/moralanxiety.bsky.social/post/3n3wekzbrlc2y" rel="noopener">Meet Leila!</a></h3>
+  <p class="body raw">Leila&#39;yla tanışın! Artık Roadless resmi olarak ortaya çıktığına göre (ve bunu Steam&#39;de istek listesine ekleyebilirsiniz), size gerçek ekran görüntülerini göndermekte özgür olacağım. Ve iyi…</p>
+  <div class="card-meta">
+    <span class="src src-bluesky"><span class="mark">bs</span>Bluesky</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T13:04:27.881000+00:00">1 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://gtldn.uk" rel="noopener">GTLDN, Londra&#39;nın tamamı, lo-fi sprite dilimli GTA stilinde çok oyunculu olarak oynanabilir - ücretsiz ve şu anda çıktı! gtldn.uk #ScreenshotSaturday #indiegames #IndieDev #gamedev #games #GTLDN</a></h3>
+  <div class="card-meta">
+    <span class="src src-bluesky"><span class="mark">bs</span>Bluesky</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T12:45:29.783000+00:00">1 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://ci.itch.io/all-game-assets" rel="noopener">13.000 Oyun Varlığı Paketimiz Aralık ayı boyunca yalnızca 5$&#39;dır.</a></h3>
+  <p class="body raw">6.000+ Piksel Sanat Varlığı - 5.000+ HD Sanat Varlığı - 700+ Ses Efekti Ve onlarla tam anlamıyla istediğiniz her şeyi yapabilirsiniz! #GameDev ci.itch.io/all-game-ass...</p>
+  <div class="card-meta">
+    <span class="src src-bluesky"><span class="mark">bs</span>Bluesky</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-01T21:20:05.227000+00:00">3 gün önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://bsky.app/profile/heavyshieldgames.bsky.social/post/3n3wbomhmdc2k" rel="noopener">&#39;Mechs ile PoE&#39; oyunumdan aksiyon! 🔥</a></h3>
+  <p class="body raw">Aksiyon RPG - Makine ve Pilot yapımı işçiliği - Görsel ilerleme Acı Çerçevesi - Steam&#39;de İstek Listesi! #ScreenshotCumartesi #indiegame #scifi</p>
+  <div class="card-meta">
+    <span class="src src-bluesky"><span class="mark">bs</span>Bluesky</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T12:12:47.433000+00:00">1 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://store.steampowered.com/app/5207590/Nescient" rel="noopener">Nescient&#39;teki yer karoları artık tüm oda boyunca ince bir gölgelendiriciye sahip, tekrarları ortadan kaldırıyor ve iç mekanların çok daha doğal görünmesini sağlıyor.</a></h3>
+  <p class="body raw">Küçük değişiklik, büyük fark. Geleneksel roguelike RPG: Store.steampowered.com/app/5207590/... #ScreenshotSaturday #indiedev #gamedev #roguelike</p>
+  <div class="card-meta">
+    <span class="src src-bluesky"><span class="mark">bs</span>Bluesky</span>
+    <span class="dot">·</span>
+    <time datetime="2026-10-05T10:57:34.524000+00:00">61 gün önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://discord.gg/Kf4GGpFES" rel="noopener">Öncesi / Sonrası: Büyük Efsanenin Başkenti: Imperium, yeniden inşa edildi 🏛️ Tuğladan bir saray, yıpranmış taştan bir meydan ve surların etrafındaki daha sakin, daha gerçekçi arazi. Solo geliştirici burada; şu anda test yapısında.</a></h3>
+  <p class="body raw">Testçilere katılın: discord.gg/Kf4GGpFES #indiedev #gamedev #ScreenshotSaturday</p>
+  <div class="card-meta">
+    <span class="src src-bluesky"><span class="mark">bs</span>Bluesky</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T11:39:59.077000+00:00">2 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://courses.ramiismail.com/packs/december-pack-k3rll" rel="noopener">Hollanda&#39;da bugün Aziz Nicolas günü; karla, hediyelerle ve Aralık ruhuyla en yakından özdeşleştirdiğim gün. Bugünlük mevcut 6 LTPF kursunda %25 indirim sunmak istiyorum</a></h3>
+  <p class="body raw">Hollanda&#39;da bugün Aziz Nicolas günü; karla, hediyelerle ve Aralık ruhuyla en yakından özdeşleştirdiğim gün. Bu nedenle bugünlük, mevcut 6 LTPF kursunda %25 indirim sunmak istiyorum, bugün…</p>
+  <div class="card-meta">
+    <span class="src src-bluesky"><span class="mark">bs</span>Bluesky</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T03:11:37.315000+00:00">10 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://khaji.itch.io/skirmisle" rel="noopener">GTA 6 değil. Ama koyun hırsızlığımız var.</a></h3>
+  <p class="body raw">Skirmisle, sıra tabanlı taktik oyunum, ücretsiz: khaji.itch.io/skirmisle #screenshotsaturday #indiedev</p>
+  <div class="card-meta">
+    <span class="src src-bluesky"><span class="mark">bs</span>Bluesky</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T12:01:35.258000+00:00">2 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://bsky.app/profile/journeyofthegnomes.bsky.social/post/3n3w7o334ek2r" rel="noopener">Paylaşmaktan heyecan duyuyorum Cücelerin Yolculuğu, @HumanQube ve @erabit_studios&#39;un ev sahipliği yaptığı Bullet Heaven Fest 4.0 için resmi olarak seçildi! 🎉</a></h3>
+  <p class="body raw">Yalnız bir cüce büyücü gölge sürüsüne karşı 💫 İstek listesi şimdi Steam&#39;de! (bağlantı bio&#39;da) #indiedev #gamedev #bulletheaven #survivorslike #BulletHeavenFest ,,,</p>
+  <div class="card-meta">
+    <span class="src src-bluesky"><span class="mark">bs</span>Bluesky</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T11:36:41.684000+00:00">2 saat önce</time>
+  </div>
+</article>
+
+  </div>
+</section>
+<section class="section" id="steam">
+  <div class="section-head">
+    <h2><span class="src src-steam"><span class="mark">S</span></span> Steam</h2>
+    <span class="count">3 madde</span>
+  </div>
+  <div class="grid">
+    <article class="card">
+  <h3><a href="https://store.steampowered.com/app/5529360" rel="noopener">Saltwind: Boşta Ada Kralı</a></h3>
+  <p class="body raw">Saltwind: Idle Island Tycoon (Klasik, Bağımsız, Simülasyon) — Altı düşük poli adada rahat bir ticaret imparatorluğu kurun. Akıllı bonuslar için binaları altıgen bir ızgaraya yerleştirin…</p>
+  <div class="card-meta">
+    <span class="src src-steam"><span class="mark">S</span>Steam</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T00:00:00+00:00">14 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://store.steampowered.com/app/5392310" rel="noopener">Shapeless</a></h3>
+  <p class="body raw">Şekilsiz (Macera, Bağımsız Yapımcı, Strateji) — Düşmanlarınız sonraki bedenlerinizdir. Bu yukarıdan aşağıya aksiyon roguelite oyununda altı canavar formuna sahip olun. Ruhunuzu geliştirmeyi…</p>
+  <div class="card-meta">
+    <span class="src src-steam"><span class="mark">S</span>Steam</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T00:00:00+00:00">14 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://store.steampowered.com/app/5523110" rel="noopener">Elya</a></h3>
+  <p class="body raw">(Klasik, Bağımsız, Simülasyon) — Masaüstünüz için bir yapay zeka arkadaşı. Etkileşim kurun, sohbet edin, bağ seviyenizi takip edin ve onu karakterler, görünümler, animasyonlar ve Steam…</p>
+  <div class="card-meta">
+    <span class="src src-steam"><span class="mark">S</span>Steam</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-04T00:00:00+00:00">dün</time>
+  </div>
+</article>
+
+  </div>
+</section>
+<section class="section" id="rss">
+  <div class="section-head">
+    <h2><span class="src src-rss"><span class="mark">R</span></span> RSS</h2>
+    <span class="count">10 madde</span>
+  </div>
+  <div class="grid">
+    <article class="card">
+  <h3><a href="https://github.com/bitcoin/bitcoin" rel="noopener">bitcoin/bitcoin</a></h3>
+  <p class="body raw">Kaynak: Bitcoin aylık %20 düşüşle 50 bin doların altına düşerken Trump Media, Blockchain.com&#39;un marj tamamlama çağrısını karşılamak için 25 milyon dolar aktardı (Anirban Sen/Reuters)…</p>
+  <div class="card-meta">
+    <span class="src src-github_trending"><span class="mark">GH</span>GitHub</span>
+    <span class="src src-rss"><span class="mark">R</span>RSS</span>
+<span class="multi-flag">2 kaynak</span>    <span class="dot">·</span>
+    <time datetime="2026-12-05T14:08:17.025754+00:00">az önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://simonwillison.net/2026/Dec/5/lawrence-lessig" rel="noopener">Quoting Lawrence Lessig</a></h3>
+  <p class="body raw">Lawrence Lessig&#39;den alıntı: Önemli olan, her türden önemli insanın yazma, konuşma ve konuşmaya hazırlanmak için sürekli olarak başkalarını kullandığı bir toplumda yaşıyoruz. Hepimiz yazının…</p>
+  <div class="card-meta">
+    <span class="src src-rss"><span class="mark">R</span>RSS</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T06:14:18+00:00">7 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://techmeme.com/261205/p8" rel="noopener">Sosyal izolasyon küresel olarak arttıkça, giderek daha fazla insan hem fiziksel yakınlık hem de duygusal bağlantı için yapay zeka destekli yetişkin oyuncak bebeklere yöneliyor (K. Oanh Ha/Bloomberg)</a></h3>
+  <p class="body raw">Küresel olarak sosyal izolasyon arttıkça, giderek daha fazla insan hem fiziksel yakınlık hem de duygusal bağlantı için yapay zeka destekli yetişkin oyuncak bebeklere yöneliyor (K. Oanh…</p>
+  <div class="card-meta">
+    <span class="src src-rss"><span class="mark">R</span>RSS</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T12:05:00+00:00">2 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://techmeme.com/261205/p7" rel="noopener">Başvuru: Nvidia, en gelişmiş yapay zeka çiplerinin Çin&#39;e nasıl ulaştığına ilişkin incelemeler artarken, bazı Tayvan ürün sevkiyatlarını ABD yasalarına uygunluk açısından yeniden değerlendiriyor (Bloomberg)</a></h3>
+  <p class="body raw">Başvuru: Nvidia, en gelişmiş AI çiplerinin Çin&#39;e nasıl ulaştığına ilişkin incelemeler artarken, bazı Tayvan ürün sevkiyatlarını ABD yasalarına uygunluk açısından yeniden değerlendiriyor…</p>
+  <div class="card-meta">
+    <span class="src src-rss"><span class="mark">R</span>RSS</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T08:05:01+00:00">6 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://techmeme.com/261205/p6" rel="noopener">Amazon çiplerini harici olarak satmaya hazırlanırken, Trainium4, Trn3SR ve Graviton5 dahil olmak üzere Amazon&#39;un Re:Invent 2026 donanım duyurularına derinlemesine bir bakış (SemiAnaliz)</a></h3>
+  <p class="body raw">Amazon çiplerini dışarıdan satmaya hazırlanırken, Trainium4, Trn3SR ve Graviton5 dahil olmak üzere Amazon&#39;un Re:Invent 2026 donanım duyurularına derinlemesine bir bakış (SemiAnaliz)…</p>
+  <div class="card-meta">
+    <span class="src src-rss"><span class="mark">R</span>RSS</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T07:35:00+00:00">6 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://techmeme.com/261205/p5" rel="noopener">Sensor Tower: X, Kasım sonuna kadar ortalama kullanıcı süresinde YTD&#39;den ~%40 artış gördü; Instagram, YouTube ve TikTok hemen hemen aynı kalırken Reddit geriledi (Moses Sternstein/a16z)</a></h3>
+  <p class="body raw">Sensor Tower: X, Kasım sonuna kadar ortalama kullanıcı süresinde YTD&#39;den ~%40 artış gördü; Instagram, YouTube ve TikTok hemen hemen aynı kalırken Reddit reddedildi (Moses Sternstein/a16z)…</p>
+  <div class="card-meta">
+    <span class="src src-rss"><span class="mark">R</span>RSS</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T07:05:01+00:00">7 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://techmeme.com/261205/p4" rel="noopener">Japon yonga alt tabaka üreticisi ve Nvidia tedarikçisi Ibiden, yaklaşık 12,5 milyar dolarlık bir yatırımla 2030&#39;dan itibaren faaliyete geçmesi beklenen dört yeni fabrika kurmayı planlıyor (Yuki Naganawa/Nikkei Asia)</a></h3>
+  <p class="body raw">Japon yonga alt tabaka üreticisi ve Nvidia tedarikçisi Ibiden, ~12,5 milyar dolarlık bir yatırımla 2030&#39;dan itibaren faaliyete geçmesi beklenen dört yeni fabrika kurmayı planlıyor (Yuki…</p>
+  <div class="card-meta">
+    <span class="src src-rss"><span class="mark">R</span>RSS</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T06:50:02+00:00">7 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://techmeme.com/261205/p3" rel="noopener">Metni: Huang, Alice Huang&#39;la ilk kez 2023&#39;ün sonlarında SEA bulut sağlayıcıları için düzenlenen bir etkinlikte tanıştığını ve Mayıs ayında Trump&#39;a Çin&#39;e kadar eşlik ettikten sonra bu yıl onunla tanıştığını söyledi (New York Times)</a></h3>
+  <p class="body raw">Transkript: Huang, Alice Huang ile ilk kez 2023 sonlarında SEA bulut sağlayıcıları için düzenlenen bir etkinlikte tanıştığını ve bu yıl Trump&#39;a Mayıs ayında Çin&#39;e kadar eşlik ettikten sonra…</p>
+  <div class="card-meta">
+    <span class="src src-rss"><span class="mark">R</span>RSS</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T06:30:01+00:00">7 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://techmeme.com/261205/p2" rel="noopener">Konuşma Metni: Huang, halka açık olmayan Nvidia bilgilerini içeren cihazları Şangay&#39;da Alice Huang&#39;ın muhtemelen 2024&#39;te erişebildiği bir odada gözetimsiz bıraktığını söyledi (Lynn Doan/Bloomberg)</a></h3>
+  <p class="body raw">Konuşma Metni: Huang, Şanghay&#39;da Alice Huang&#39;ın erişim sahibi olduğu bir odada, muhtemelen 2024&#39;te (Lynn Doan/Bloomberg) erişime sahip olduğu, halka açık olmayan Nvidia bilgileri içeren…</p>
+  <div class="card-meta">
+    <span class="src src-rss"><span class="mark">R</span>RSS</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T06:20:02+00:00">7 saat önce</time>
+  </div>
+</article>
+
+    <article class="card">
+  <h3><a href="https://techmeme.com/261205/p1" rel="noopener">Metni: Jensen Huang, Trump&#39;ın başlangıçta ABD hükümetinin Nvidia&#39;nın Çin çip satışlarında %50 kesinti istediğini, Huang&#39;ın %15 teklif ettiğini ve her iki tarafın da %25&#39;te anlaştığını söyledi (Nick Wingfield/The Information)</a></h3>
+  <p class="body raw">Transkript: Jensen Huang, Trump&#39;ın başlangıçta Nvidia&#39;nın Çin çip satışlarında ABD hükümetinden %50 kesinti istediğini, Huang&#39;ın %15 teklif ettiğini ve her iki tarafın da %25&#39;te anlaştığını…</p>
+  <div class="card-meta">
+    <span class="src src-rss"><span class="mark">R</span>RSS</span>
+    <span class="dot">·</span>
+    <time datetime="2026-12-05T06:10:01+00:00">7 saat önce</time>
+  </div>
+</article>
+
+  </div>
+</section>
+
+<nav class="pager">
+<a href="2026-12-04-kaynak.html">← 4 Aralık</a>  <a href="arsiv.html">Arşiv</a>
+<span>sonraki sayı yok →</span></nav>
+
+<footer>
+  <a href="./">Bugünkü sayı</a> · <a href="arsiv.html">Arşiv</a><br>
+  05.12.2026 14:08 UTC · Hacker News, GitHub, Product Hunt, itch.io, Steam, Bluesky, X, RSS
+</footer>
+
+</div>
+</body>
+</html>
